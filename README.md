@@ -1,57 +1,104 @@
-# 하루5문제
+# 하루5문제 — Haru5
 
-9급 국가직 · 7급 2차 · 경찰 · 소방 기출 문제를 매일 5문제씩 풀며 준비하는 공무원 시험 학습 앱입니다.
-단일 HTML 파일로 동작합니다. 서버도, 설치도 필요 없습니다.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v3.9-blue.svg)](CHANGELOG.md)
+[![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-brightgreen.svg)](https://k1772006519.github.io/haru5-exam/)
 
-현재 버전: **v3.9** · 총 **2,900문항** (9급 824문항)
+> **Haru5 — Korean civil-service exam prep, 5 questions a day.**
+> A single-file web app for past exam questions (9th-grade, 7th-grade 2nd stage, police, fire service) with flashcards, spaced repetition, and a wrong-answer notebook. No server, no install — open `index.html` in a browser.
+>
+> **하루5문제 — 공무원 시험 기출 문제 학습 앱.**
+> 9급 국가직 · 7급 2차 · 경찰 · 소방 기출 문제를 매일 5문제씩 풀며 준비합니다. 단일 HTML 파일로 동작합니다. 서버도, 설치도 필요 없습니다.
 
-## 업데이트 내역
+**Live demo:** https://k1772006519.github.io/haru5-exam/
+*(GitHub Pages 활성화 후 열리는 링크입니다. 아직 Pages가 활성화되지 않았다면 이 링크는 열리지 않을 수 있습니다.)*
 
-- **v3.9** — 9급 824문항(기존 665→824, +159) · 전체 2,900문항
-
-## 기능
-
-- **기출 문제 풀이** — 9급(2017~2026, 국어) · 7급 2차 · 경찰 · 소방 기출 **2,900문항**
-- **개념정리** — **1,697개**의 핵심 개념 요약
-- **플래시카드 암기** — 개념을 카드로 뒤집으며 외우기
-- **간격 반복 회독** — 1 / 3 / 7 / 14 / 30일 주기로 복습 스케줄 자동 관리
-- **오답노트** — 틀린 문제에 메모를 달아 다시 보기
-- **통계 대시보드** — 과목별 정답률 · 연속 학습일(스트릭) · 회독 진도
-- **AI 해설** — 모든 문항에 사전 작성된 해설과 오류 신고 기능(실시간 AI 호출 없음)
-
-## 사용 방법
-
-1. `index.html` 파일을 브라우저(Chrome / Edge / Safari 등)로 엽니다.
-2. 시험(9급 / 7급 2차 / 경찰 / 소방)을 선택합니다.
-3. 하루 5문제를 풉니다. 진행 상황은 브라우저에 저장됩니다.
-
-무료 범위: 시험별 하루 5문제, 결제는 비활성화되어 있습니다.
-
-## 매일 기출 1문제 쇼츠
-
-유튜브 **@haru5munje** 채널에서 시험별 기출 1문제를 매일 아침 쇼츠로 출제하고 있습니다.
-
-- https://www.youtube.com/@haru5munje
-
-## 문항 출처
-
-문항은 인사혁신처(gongmuwon.gosi.kr) · 경찰청(gosi.police.go.kr) 등에서 공개한
-공식 기출 문제 원문을 바탕으로 구성했습니다. 해설은 사전에 작성된 정적 텍스트입니다.
-
-## 네이티브 앱
-
-Android / iOS 네이티브 앱 버전을 준비 중입니다.
-
-## 문의
-
-GitHub Issues로 남겨주세요.
+**Current version: v3.9** · **2,900 questions total** (9th-grade: 824) · **1,697 concept notes**
 
 ---
 
-# Haru5 — Korean Civil Service Exam Prep (in short)
+## What it is / 어떤 앱인가요
 
-A single-file web app for Korean civil-service exam prep:
-9th-grade, 7th-grade (2nd stage), police, and fire-service past exam questions
-(2,900 questions, 1,697 concept notes) with flashcards, spaced repetition
-(1/3/7/14/30 days), a wrong-answer notebook, and study statistics.
-Open `index.html` in any browser — no server or install needed.
+Haru5 is a study app built around official past exam questions published by Korean public exam authorities. It is designed for daily, short study sessions: 5 questions a day, with review scheduled over 1 / 3 / 7 / 14 / 30 days.
+
+하루5문제는 공식 기출 문제 원문을 바탕으로 만든 학습 앱입니다. 하루 5문제씩 풀고, 간격 반복(1 / 3 / 7 / 14 / 30일)으로 복습합니다.
+
+### Exams covered / 다루는 시험
+
+- 9급 국가직 (국어, 2017–2026)
+- 7급 2차 (행정법 · 경제학 · 행정학 · 헌법 — 순환 출제, 지문이 긴 문항은 제외)
+- 경찰 (경찰학 위주, 형사법 · 헌법 주 1회 확장 시도)
+- 소방 (소방관계법규 · 소방학개론 · 행정법총론 — 지문이 긴 문항은 제외)
+
+> Exam dates are estimates unless officially announced. See the notes in the app for the confirmed dates only.
+> 시험일은 공식 발표된 것만 확정입니다. 나머지는 예상치입니다.
+
+## Features / 기능
+
+- **Past-exam questions — 2,900 questions** (9th-grade 824 as of v3.9)
+- **Concept notes — 1,697 summaries**
+- **Flashcards** — flip cards to memorise concepts
+- **Spaced repetition** — review schedule at 1 / 3 / 7 / 14 / 30 days
+- **Wrong-answer notebook** — add a memo to any question you got wrong and review it later
+- **Statistics dashboard** — accuracy by subject, study streak, review progress
+- **Pre-written AI explanations** — every question has a pre-written explanation and an error-report function. There is no live LLM call at runtime.
+
+## How to use / 사용 방법
+
+### Option A — Try it in the browser (no install)
+
+1. Open the live demo: https://k1772006519.github.io/haru5-exam/
+2. Choose an exam (9급 / 7급 2차 / 경찰 / 소방).
+3. Solve 5 questions a day. Your progress is saved in your browser (`localStorage`).
+
+### Option B — Run it locally
+
+1. Download or clone this repository.
+2. Open `index.html` in a browser (Chrome / Edge / Safari).
+3. Choose an exam and start. No server, no build step, no install.
+
+```bash
+git clone https://github.com/k1772006519/haru5-exam.git
+cd haru5-exam
+# Open index.html in your browser — that's it.
+```
+
+### Daily Shorts
+
+The same questions are published as one-question Shorts every morning on YouTube **@haru5munje** — 06:30 9급, 07:00 7급 2차, 07:30 경찰, 08:00 소방 (KST).
+
+- https://www.youtube.com/@haru5munje
+
+## Question sources / 문항 출처
+
+Questions are based on official past exam papers published by:
+
+- 인사혁신처 — `gongmuwon.gosi.kr` (9급 · 7급)
+- 경찰청 — `gosi.police.go.kr` (경찰)
+- 소방 — `gongmuwon.gosi.kr` 소방 영역 (119gosi.kr is no longer reachable; the official successor is the gongmuwon.gosi.kr fire-service section)
+
+Explanations are pre-written static text, not generated at runtime. See [CONTRIBUTING.md](CONTRIBUTING.md) for the verification rule: **a question is only added to the app after AI verification is complete.**
+
+## Project status / 프로젝트 상태
+
+- **Current release:** v3.9 (2026-12-10) — see [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/k1772006519/haru5-exam/releases)
+- **License:** MIT — see [LICENSE](LICENSE)
+- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Security:** see [SECURITY.md](SECURITY.md)
+- **Native app:** Android / iOS native app versions are in preparation. (No release yet — do not treat this as an available download.)
+
+## Contributing / 기여하기
+
+Contributions are welcome — bug reports, question corrections, and documentation fixes. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short:
+
+1. Open an issue before a large change.
+2. Do not add a question to the app before its AI verification is complete.
+3. Do not invent question data, statistics, or sources. Cite the official past-paper source for every question.
+
+## License / 라이선스
+
+MIT License — see [LICENSE](LICENSE).
+
+## Contact / 문의
+
+Please use [GitHub Issues](https://github.com/k1772006519/haru5-exam/issues). Do not include personal information (real name, phone number, email address) in issues or pull requests.
