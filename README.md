@@ -1,7 +1,7 @@
 # 하루5문제 — Haru5
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v3.9-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v3.10-blue.svg)](CHANGELOG.md)
 [![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-brightgreen.svg)](https://k1772006519.github.io/haru5-exam/)
 
 > **Haru5 — Korean civil-service exam prep, 5 questions a day.**
@@ -13,7 +13,7 @@
 **Live demo:** https://k1772006519.github.io/haru5-exam/
 *(GitHub Pages 활성화 후 열리는 링크입니다. 아직 Pages가 활성화되지 않았다면 이 링크는 열리지 않을 수 있습니다.)*
 
-**Current version: v3.9** · **2,900 questions total** (9th-grade: 824) · **1,697 concept notes**
+**Current version: v3.10** · **2,900 questions total** (9th-grade: 824) · **1,697 concept notes**
 
 ---
 
@@ -35,7 +35,7 @@ Haru5 is a study app built around official past exam questions published by Kore
 
 ## Features / 기능
 
-- **Past-exam questions — 2,900 questions** (9th-grade 824 as of v3.9)
+- **Past-exam questions — 2,900 questions** (9th-grade 824 as of v3.10)
 - **Concept notes — 1,697 summaries**
 - **Flashcards** — flip cards to memorise concepts
 - **Spaced repetition** — review schedule at 1 / 3 / 7 / 14 / 30 days
@@ -81,7 +81,7 @@ Explanations are pre-written static text, not generated at runtime. See [CONTRIB
 
 ## Project status / 프로젝트 상태
 
-- **Current release:** v3.9 (2026-12-10) — see [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/k1772006519/haru5-exam/releases)
+- **Current release:** v3.10 (2026-12-12) — see [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/k1772006519/haru5-exam/releases)
 - **License:** MIT — see [LICENSE](LICENSE)
 - **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Security:** see [SECURITY.md](SECURITY.md)

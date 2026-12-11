@@ -1841,6 +1841,45 @@
   @media (hover:hover) and (pointer:fine){
     .quiz2-meta::after{content:' · 키보드 1~5 선택, Enter 확인';color:var(--mute);font-weight:600}
   }
+
+  /* ===== v3.10 가독성 수정 (2026-12-11, 사용자 스크린샷 피드백) =====
+     원인: ① .qmeta-line이 white-space:nowrap+ellipsis라 메타 줄이 잘림
+     ② .opt가 align-items:center라 긴 보기에서 번호·체크가 글 중간에 뜸
+     ③ .pad 20px + .opt 패딩 16px + 번호/체크 때문에 본문 폭이 ~60%로 좁아짐
+     ④ 다크 메타색 --mute(#6B7684/#101114 = 4.09:1)가 WCAG AA(4.5:1) 미달
+     대비 실측: 다크 정답 배경 #0F2B22/흰 글씨 13.71:1(통과) — 문제는 대비 수치가
+     아니라 올리브빛 탁한 색감 + 좁은 폭 + 가운데 정렬이었음. 아래는 색감을
+     선명한 딥그린으로 바꾸고 폭·정렬·행간을 고친 것. 문항 데이터·정답·해설은 변경 없음. */
+  .pad.quiz2{padding:0 14px} /* 보기 카드 폭 확대: 좌우 20px -> 14px */
+  .qbody{font-size:calc(21px * var(--qfs,1)); line-height:1.65; font-weight:750; letter-spacing:-.02em}
+  .qmeta-line{white-space:normal !important; overflow:visible !important; text-overflow:clip !important;
+    line-height:1.6; color:var(--sub) !important} /* 메타 줄 잘림 수정 + 대비 7.39:1 */
+  .quiz2-meta{flex-wrap:wrap; row-gap:8px}
+  .passage{font-size:calc(16.5px * var(--qfs,1)); line-height:1.85; padding:18px 16px}
+  .passage-scroll{max-height:42vh}
+  .qopts{margin-top:20px; gap:10px; padding-bottom:16px}
+  .opt{align-items:flex-start; gap:10px; padding:14px; min-height:58px;
+       font-size:calc(17px * var(--qfs,1)); line-height:1.65} /* 기본 16px -> 17px, 행간 1.5 -> 1.65 */
+  .opt .opttext{line-height:1.65}
+  .opt .k{width:26px; height:26px; font-size:13px; margin-top:2px}
+  .optstate{margin-top:2px}
+  .elimbtn{margin-top:-2px}
+  .opt .pitem{margin-top:.35em}
+  /* 선택/정답/오답: 배경은 유지하되 다크에서 탁한 올리브빛을 선명한 딥그린으로, 번호 배지 대비를 AA 이상으로 */
+  html[data-theme="dark"] .opt.right{background:#0E3B2E; border-color:#2ED3A3; color:#EAFBF3} /* 11.64:1 */
+  html[data-theme="dark"] .opt.right .k{background:#00714B; border-color:#00714B; color:#fff} /* 6.06:1 */
+  html[data-theme="dark"] .opt.sel .k{background:#1B64DA; border-color:#1B64DA; color:#fff} /* 5.41:1 */
+  .opt.right .k{background:var(--mint); border-color:var(--mint); color:#fff}
+  .explain{line-height:1.85}
+  /* 하단 고정 바(.sheet.fixed)가 마지막 보기를 가리지 않게: 인라인 padding-bottom(120/104px)을 !important로 상향 */
+  .quizwrap{padding-bottom:168px !important}
+  .sheet.quizcta{padding-left:14px; padding-right:14px}
+  .sticky-cta{padding-left:14px; padding-right:14px}
+
+  html[data-theme="dark"] .tip{background:var(--brand-l); color:var(--brand-d)} /* v3.10: 다크 팁 올리브 배경(#222A12) -> 브랜드 딥블루 */
+  /* v3.10 문단 단위 줄바꿈 (2026-12-12, 사용자 피드백): 긴 지문·보기·해설을 문장/절 단위 문단(.ppara)으로 나눔 */
+  .ppara{margin:0 0 10px}
+  .ppara:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -1972,7 +2011,7 @@
    경찰 2026-1차 정답 키는 공식 가답안 + No.111 정정 기준 (확정답안 미게시 — 재대조 필요).
    입법고시 제43회 1차 날짜는 2027년 2~3월 중 예정으로 미확정 — 앱의 2027-02-28은 D-day 계산용 참고일이다.
    결제 없음(스토어 결제 미연결 유지). */
-var APP_VERSION = '3.9';
+var APP_VERSION = '3.10';
 var DATA_SCHEMA = 2; /* 저장 구조 버전 — state.v 와 동일하게 유지 */
 var CONTACT_EMAIL = 'help@example.com'; /* 출시 전 실제 문의 메일로 교체 */
 var BUSINESS_INFO = { name:'', representative:'', email:CONTACT_EMAIL, address:'', businessNumber:'', mailOrderNumber:'' }; /* 출시 전 입력 — 빈 항목은 화면에 “출시 전 입력”으로 표시 */
@@ -4313,7 +4352,7 @@ function explainStepsHTML(sjId, chId, idx, chosen){
   return '<div class="steps3">'
     + '<div class="step3"><div class="sn">1</div><div class="grow" style="min-width:0"><div class="st">오답 원인</div><div class="sb">'+s1+'</div></div></div>'
     + '<div class="step3"><div class="sn">2</div><div class="grow" style="min-width:0"><div class="st">핵심 개념</div>'
-    + '<div class="sb explain">'+explText(q)+'</div>'
+    + '<div class="sb explain">'+fmtPara(explText(q))+'</div>'
     + (q.tip ? '<div class="tip" style="margin-top:6px">'+ic('target',13)+'<div>'+q.tip+'</div></div>' : '') + draft + '</div></div>'
     + '<div class="step3"><div class="sn">3</div><div class="grow" style="min-width:0"><div class="st">다시 풀기</div>'
     + '<div class="sb">지금 바로 다시 풀면 기억에 더 오래 남아요.</div>'
@@ -4333,7 +4372,7 @@ function openExplainModal(sjId, chId, idx){
     + '<div class="grab"></div>'
     + '<div class="between"><div class="tiny" style="font-weight:800;color:var(--brand-d)">'+sj.name+' · '+ch.name+'</div>'
     + (q.gichul ? gichulBadgeHTML(q) : '<span class="badge-ai">'+ic('sparkle',11)+' AI가 만든 해설</span>') + '</div>'
-    + '<div class="h3" style="margin-top:10px;font-size:calc(15px * var(--qfs,1));line-height:1.5">'+fmtItems(q.q)+'</div>'
+    + '<div class="h3" style="margin-top:10px;font-size:calc(15px * var(--qfs,1));line-height:1.5">'+fmtPara(q.q)+'</div>'
     + (q.p ? '<div class="passage" style="margin-top:10px;max-height:120px;overflow-y:auto">'+fmtLines(esc(q.p))+'</div>' : '')
     + '<div class="tiny" style="margin-top:10px">정답 <b>'+answerLabel(q)+'</b> · '+(isAllCorrect(q)?'1~4번 모두 정답':(isMultiCorrect(q)?esc(answerOptionText(q)):esc(q.o[q.a])))+'</div>'
     + explainStepsHTML(sjId, chId, idx, null)
@@ -6064,12 +6103,12 @@ function viewFlashPlay(){
   var total = c.list.length;
   var badge = freqBadge(it.subject.id, q);
   var draftBadge = gichulBadgeHTML(q);
-  var front = '<div style="font-size:calc(16px * var(--qfs,1));font-weight:700;line-height:1.55">'+fmtItems(q.q)+'</div>'
+  var front = '<div style="font-size:calc(16px * var(--qfs,1));font-weight:700;line-height:1.55">'+fmtPara(q.q)+'</div>'
     + (q.p ? '<div class="passage'+(String(q.p).length > 320 ? ' passage-scroll' : '')+'" style="margin-top:12px">'+fmtLines(q.p)+'</div>' : '')
     + '<div class="tiny" style="margin-top:14px;text-align:center;color:var(--brand-d);font-weight:600">카드를 눌러 뒤집기</div>';
   var back = '<div class="tiny" style="font-weight:600;color:var(--mint)">정답</div>'
     + '<div style="font-size:16px;font-weight:800;line-height:1.5;margin-top:6px">'+(isAllCorrect(q)?'모두 정답 · 1~4번 모두 옳아요':(isMultiCorrect(q)?'복수정답 · '+answerOptionText(q):q.o[q.a]))+'</div>'
-    + '<div class="explain" style="margin-top:10px">'+explText(q)+'</div>'
+    + '<div class="explain" style="margin-top:10px">'+fmtPara(explText(q))+'</div>'
     + (q.tip ? '<div class="tip">'+ic('target',14)+'<div><b>한 줄 정리</b><br>'+q.tip+'</div></div>' : '');
   return '<div class="quizwrap" style="--qfs:'+((S.passageScale)||1)+';padding-bottom:8px">'
     + '<div class="pad" style="padding-top:14px">'
@@ -7569,8 +7608,8 @@ function resumeChapter(sjId, chId){
 function explHTML(q){
   if(!q.e) return '<div class="explain">'+EXPL_PENDING+'</div>';
   var e = q.e || '';
-  if(e.length <= 400) return '<div class="explain">'+fmtItems(e)+'</div>';
-  return '<div class="explain clamped" id="explainBody">'+fmtItems(e)+'</div>'
+  if(e.length <= 400) return '<div class="explain">'+fmtPara(e)+'</div>';
+  return '<div class="explain clamped" id="explainBody">'+fmtPara(e)+'</div>'
     + '<button class="btn ghost sm expl-more" style="margin-top:8px" aria-expanded="false" data-total="'+e.length+'" onclick="toggleExplain(this)">해설 더 보기 · 전체 '+e.length+'자</button>';
 }
 function toggleExplain(btn){
@@ -7676,8 +7715,92 @@ function fmtItems(text){
 }
 function fmtLines(text){
   return String(text).split('\n').map(function(line){
-    return '<div style="margin-bottom:10px">' + fmtItems(line) + '</div>';
+    return '<div style="margin-bottom:10px">' + fmtPara(line) + '</div>';
   }).join('');
+}
+/* v3.10 문단 단위 줄바꿈 (2026-12-12, 사용자 피드백 "문단 단위로 줄바꿈해줘") --
+   데이터(문항 내용)는 바꾸지 않고 표시만 나눔. 긴 지문·보기·해설이 한 덩어리로
+   붙어 나오지 않게, 아라비아 숫자 항목(1. 2. 3.) -> 문장 경계(. ! ? 。) ->
+   담화 표지(예를 들어/반면/따라서/하지만 등) -> 긴 절의 쉼표 순으로 나눔.
+   이미 fmtItems가 나눈 열거 항목(ㄱ./(가)/①/○)은 그대로 두고, 120자 이하의
+   짧은 텍스트는 건드리지 않음. */
+function numberedChunks(text){
+  var s = String(text);
+  var numRe = /(^|\s)(\d{1,2})\.\s+(?=[가-힣A-Z])/g, m, hits = [], k;
+  while((m = numRe.exec(s)) !== null){ hits.push({start:m.index + m[1].length, n:parseInt(m[2], 10)}); }
+  var seq = hits.length >= 2;
+  if(seq){ for(k = 0; k < hits.length; k++){ if(hits[k].n !== k + 1){ seq = false; break; } } }
+  if(!seq) return null;
+  var out = [];
+  if(hits[0].start > 0) out.push(s.slice(0, hits[0].start));
+  for(k = 0; k < hits.length; k++){
+    var e2 = (k + 1 < hits.length) ? hits[k + 1].start : s.length;
+    out.push(s.slice(hits[k].start, e2));
+  }
+  return out;
+}
+function splitParaChunks(text){
+  var s = String(text);
+  var out = [], i, k;
+  /* 아라비아 숫자 항목: 1. 2. 3. 순서대로 나올 때만 분리 */
+  var nch = numberedChunks(s);
+  if(nch) return nch;
+  /* 문장 경계: 약어(Mr./Dr./U.S. 등)는 보호한 뒤 마침표 등 + 공백에서 나눔 */
+  var prot = {'Mr.':'\u0001','Mrs.':'\u0002','Ms.':'\u0003','Dr.':'\u0004','Prof.':'\u0005','St.':'\u0006','vs.':'\u0007','e.g.':'\u0008','i.e.':'\u0009','U.S.':'\u000A','U.K.':'\u000B'};
+  var t = s, ab;
+  for(ab in prot){ t = t.split(ab).join(prot[ab]); }
+  t = t.replace(/([.!?。])\s+(?=[A-Z가-힣「『"“])/g, '$1\n');
+  t = t.replace(/\s+(예를 들어|반면|따라서|그래서|하지만|그러나|한편|또한|즉|다시 말해|이처럼|그런데)\s+/g, '\n$1 ');
+  var parts = t.split('\n');
+  for(i = 0; i < parts.length; i++){
+    var chunk = parts[i];
+    for(ab in prot){ chunk = chunk.split(prot[ab]).join(ab); }
+    chunk = chunk.replace(/^\s+|\s+$/g, '');
+    if(!chunk) continue;
+    /* 긴 절: 140자를 넘으면 쉼표에서 누적 70자 이상일 때 나눔 (쉼표는 유지) */
+    if(chunk.length > 140){
+      var segs = chunk.split(/,\s+/);
+      if(segs.length > 1){
+        var acc = [], cur = segs[0], si;
+        for(si = 1; si < segs.length; si++){
+          if(cur.length >= 70){ acc.push(cur + ','); cur = segs[si]; } /* 문단 경계의 쉼표는 앞 문단 끝에 유지 */
+          else { cur = cur + ', ' + segs[si]; }
+        }
+        acc.push(cur);
+        for(si = 0; si < acc.length; si++) out.push(acc[si]);
+        continue;
+      }
+    }
+    out.push(chunk);
+  }
+  return out;
+}
+function fmtPara(text){
+  if(text == null) return '';
+  var s = String(text);
+  var lines = s.split('\n');
+  var out = [];
+  for(var li = 0; li < lines.length; li++){
+    var line = lines[li];
+    if(!line.replace(/^\s+|\s+$/g, '')) continue;
+    var nch2 = numberedChunks(line);
+    if(nch2){
+      for(var ni = 0; ni < nch2.length; ni++){
+        var nchunk = nch2[ni].replace(/^\s+|\s+$/g, '');
+        if(nchunk) out.push('<div class="ppara">' + fmtItems(nchunk) + '</div>');
+      }
+      continue;
+    }
+    var items = fmtItems(line);
+    if(items.indexOf('pitem') !== -1){ out.push(items); continue; } /* 열거 항목은 이미 문단 분리됨 */
+    if(line.length <= 120){ out.push(items); continue; } /* 짧은 텍스트는 그대로 */
+    var chunks = splitParaChunks(line);
+    if(chunks.length <= 1){ out.push(items); continue; }
+    for(var ci = 0; ci < chunks.length; ci++){
+      out.push('<div class="ppara">' + fmtItems(chunks[ci]) + '</div>');
+    }
+  }
+  return out.join('');
 }
 /* v3.9: 숫자 롤링 — 화면 전환 시 정수 지표만 350ms ease-out */
 function rollNumbers(){
@@ -7762,7 +7885,7 @@ function viewQuiz(){
       cls += ' sel';
     }
     opts += '<div class="'+cls+'" role="radio" aria-checked="'+(oi===c.chosen)+'" tabindex=\"'+(c.revealed?'-1':(oi===(c.chosen===null||c.chosen===undefined?0:c.chosen)?'0':'-1'))+'\" data-kb="1" '+(c.revealed?'data-done="1"':'onclick="pick('+oi+')"')+'>'
-      + '<span class="k">'+(oi+1)+'</span><span class="opttext">'+fmtItems(q.o[oi])+'</span>'
+      + '<span class="k">'+(oi+1)+'</span><span class="opttext">'+fmtPara(q.o[oi])+'</span>'
       + (c.revealed
           ? (isCorrectChoice(q,oi) ? '<span class="optstate ok">'+ic('check',18)+'</span>' : (oi===c.chosen ? '<span class="optstate no">'+ic('x',18)+'</span>' : ''))
           : (oi===c.chosen ? '<span class="optstate sel">'+ic('check',18)+'</span>' : '<button class="elimbtn" aria-label="'+(oi+1)+'번 선택지 소거 표시" onclick="toggleElim(event,this)">✕</button>'))
@@ -7782,7 +7905,7 @@ function viewQuiz(){
     passage += '<div class="passage'+(isLongPassage ? ' passage-scroll' : '')+'"'+(isLongPassage ? ' tabindex="0" aria-label="지문 (스크롤 가능)"' : '')+'>';
     var _hl = (S.highlights && q.bid && S.highlights[q.bid]) || [];
     for(var li=0; li<lines.length; li++){
-      var _line = fmtItems(lines[li]);
+      var _line = fmtPara(lines[li]);
       for(var hi=0; hi<_hl.length; hi++){ if(_hl[hi]) _line = _line.split(_hl[hi]).join('<mark class="hl">'+_hl[hi]+'</mark>'); }
       passage += '<div style="margin-bottom:'+(li<lines.length-1?'10px':'0')+'">'+_line+'</div>';
     } /* v3.6 가독성 + v3.9 하이라이트 재적용 */
@@ -7886,7 +8009,7 @@ function viewQuiz(){
     +   '</div>'
     +   reviewInfo
     +   '<div class="qcard" id="qcard">'
-    +     '<div class="qbody">'+fmtItems(q.q)+'</div>'
+    +     '<div class="qbody">'+fmtPara(q.q)+'</div>'
     +     passage
     +   '</div>'
     +   '<div class="qopts" role="radiogroup" aria-label="선택지">'+opts+'</div>'
